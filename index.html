@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Clone - Listagem de Vídeos</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-white text-gray-900">
+
+    <header class="fixed top-0 left-0 w-full h-14 bg-white border-b border-gray-200 flex items-center justify-between px-4 z-40">
+        <div class="flex items-center space-x-4">
+            <button id="menu-button" class="sm:hidden p-2 rounded-full hover:bg-gray-100 transition duration-150">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+            <div class="flex items-center space-x-1 font-bold text-xl cursor-pointer">
+                <i data-lucide="youtube" class="w-7 h-7 text-red-600 fill-red-600"></i>
+                <span class="hidden sm:inline">YouTube Clone</span>
+            </div>
+        </div>
+
+        <div class="hidden md:flex flex-1 max-w-xl mx-8">
+            <input type="text" placeholder="Pesquisar" class="w-full p-2 border border-gray-300 rounded-l-full focus:outline-none focus:ring-1 focus:ring-blue-500">
+            <button class="bg-gray-100 border border-gray-300 p-2 px-4 rounded-r-full hover:bg-gray-200 transition duration-150">
+                <i data-lucide="search" class="w-5 h-5 text-gray-600"></i>
+            </button>
+        </div>
+
+        <div class="flex items-center space-x-4">
+            <button class="p-2 rounded-full hover:bg-gray-100 transition duration-150 hidden sm:block" aria-label="Criar">
+                <i data-lucide="video" class="w-6 h-6 text-gray-700"></i>
+            </button>
+            <button class="p-2 rounded-full hover:bg-gray-100 transition duration-150" aria-label="Notificações">
+                <i data-lucide="bell" class="w-6 h-6 text-gray-700"></i>
+            </button>
+            <div class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-white font-semibold cursor-pointer">
+                J
+            </div>
+        </div>
+    </header>
+
+    <div class="page-layout">
+
+        <nav id="sidebar" class="sidebar fixed top-14 left-0 w-56 h-full bg-white transition-transform duration-300 border-r border-gray-200 p-3 sm:block">
+            <a href="#" class="flex items-center space-x-6 p-2 rounded-lg hover:bg-gray-100 transition duration-150 bg-gray-100 font-semibold">
+                <i data-lucide="home" class="w-6 h-6"></i>
+                <span>Início</span>
+            </a>
+            <a href="#" class="flex items-center space-x-6 p-2 rounded-lg hover:bg-gray-100 transition duration-150">
+                <i data-lucide="compass" class="w-6 h-6"></i>
+                <span>Explorar</span>
+            </a>
+            <a href="#" class="flex items-center space-x-6 p-2 rounded-lg hover:bg-gray-100 transition duration-150">
+                <i data-lucide="library" class="w-6 h-6"></i>
+                <span>Inscrições</span>
+            </a>
+            
+            <div class="border-t border-gray-200 my-2 pt-2"></div>
+
+            <a href="#" class="flex items-center space-x-6 p-2 rounded-lg hover:bg-gray-100 transition duration-150">
+                <i data-lucide="monitor-play" class="w-6 h-6"></i>
+                <span>YouTube Music</span>
+            </a>
+            <a href="#" class="flex items-center space-x-6 p-2 rounded-lg hover:bg-gray-100 transition duration-150">
+                <i data-lucide="thumbs-up" class="w-6 h-6"></i>
+                <span>Vídeos que gostei</span>
+            </a>
+            <a href="#" class="flex items-center space-x-6 p-2 rounded-lg hover:bg-gray-100 transition duration-150">
+                <i data-lucide="history" class="w-6 h-6"></i>
+                <span>Histórico</span>
+            </a>
+
+            <div class="border-t border-gray-200 my-2 pt-2"></div>
+            <p class="text-sm font-medium text-gray-500 px-2 mb-1">MAIS DO YOUTUBE</p>
+            <a href="#" class="flex items-center space-x-6 p-2 rounded-lg hover:bg-gray-100 transition duration-150">
+                <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                <span>Aprender</span>
+            </a>
+            <a href="#" class="flex items-center space-x-6 p-2 rounded-lg hover:bg-gray-100 transition duration-150">
+                <i data-lucide="gamepad-2" class="w-6 h-6"></i>
+                <span>Esportes</span>
+            </a>
+        </nav>
+
+        <main id="main-content" class="flex-1 p-4 sm:ml-56 transition-all duration-300">
+
+            <div class="grid-container">
+
+                <div class="video-card cursor-pointer">
+                    <div class="video-thumbnail">
+                        <img src="https://placehold.co/480x270/0000FF/FFFFFF?text=DADOS" alt="Miniatura do Vídeo 1" onerror="this.onerror=null; this.src='https://placehold.co/480x270/0000FF/FFFFFF?text=VIDEO+1'" loading="lazy">
+                        <span class="video-duration">12:45</span>
+                    </div>
+                    <div class="flex mt-3 space-x-3">
+                        <div class="w-9 h-9 rounded-full bg-green-500 flex-shrink-0 flex items-center justify-center text-white font-bold text-sm">
+                            G
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h3 class="text-base font-semibold line-clamp-2 leading-snug hover:text-red-600 transition duration-150">
+                                Ciência de Dados Unimed - BH: Geração Tech Unimed - BH
+                            </h3>
+                            <p class="text-sm text-gray-600 mt-1 hover:text-red-600 transition duration-150">
+                                Canal Tech Brasil
+                            </p>
+                            <p class="text-sm text-gray-600">
+                                2,1 mi visualizações &bull; Transmitido há 2 dias
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card cursor-pointer">
+                    <div class="video-thumbnail">
+                        <img src="https://placehold.co/480x270/FF8800/FFFFFF?text=SCRUM" alt="Miniatura do Vídeo 2" onerror="this.onerror=null; this.src='https://placehold.co/480x270/FF8800/FFFFFF?text=VIDEO+2'" loading="lazy">
+                        <span class="video-duration">08:10</span>
+                    </div>
+                    <div class="flex mt-3 space-x-3">
+                        <div class="w-9 h-9 rounded-full bg-pink-500 flex-shrink-0 flex items-center justify-center text-white font-bold text-sm">
+                            S
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h3 class="text-base font-semibold line-clamp-2 leading-snug hover:text-red-600 transition duration-150">
+                                Scrum Talks: Aprenda o básico sobre metodologias ágeis e Scrum
+                            </h3>
+                            <p class="text-sm text-gray-600 mt-1 hover:text-red-600 transition duration-150">
+                                Inovação Digital
+                            </p>
+                            <p class="text-sm text-gray-600">
+                                1,6 mil visualizações &bull; Transmitido há 3 dias
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card cursor-pointer">
+                    <div class="video-thumbnail">
+                        <img src="https://placehold.co/480x270/4CAF50/FFFFFF?text=MACHINE+LEARNING" alt="Miniatura do Vídeo 3" onerror="this.onerror=null; this.src='https://placehold.co/480x270/4CAF50/FFFFFF?text=VIDEO+3'" loading="lazy">
+                        <span class="video-duration">25:30</span>
+                    </div>
+                    <div class="flex mt-3 space-x-3">
+                        <div class="w-9 h-9 rounded-full bg-red-600 flex-shrink-0 flex items-center justify-center text-white font-bold text-sm">
+                            E
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h3 class="text-base font-semibold line-clamp-2 leading-snug hover:text-red-600 transition duration-150">
+                                EY Fast Track Specialist: Machine Learning Avançado - Fast Track
+                            </h3>
+                            <p class="text-sm text-gray-600 mt-1 hover:text-red-600 transition duration-150">
+                                Academia de ML
+                            </p>
+                            <p class="text-sm text-gray-600">
+                                1,7 mil visualizações &bull; Transmitido há 4 dias
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="video-card cursor-pointer">
+                    <div class="video-thumbnail">
+                        <img src="https://placehold.co/480x270/8E44AD/FFFFFF?text=PROJECT+PLANNING" alt="Miniatura do Vídeo 4" onerror="this.onerror=null; this.src='https://placehold.co/480x270/8E44AD/FFFFFF?text=VIDEO+4'" loading="lazy">
+                        <span class="video-duration">15:00</span>
+                    </div>
+                    <div class="flex mt-3 space-x-3">
+                        <div class="w-9 h-9 rounded-full bg-yellow-500 flex-shrink-0 flex items-center justify-center text-gray-900 font-bold text-sm">
+                            P
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h3 class="text-base font-semibold line-clamp-2 leading-snug hover:text-red-600 transition duration-150">
+                                Global Skills #2 - Project Planning: O Guia Completo para Planejamento
+                            </h3>
+                            <p class="text-sm text-gray-600 mt-1 hover:text-red-600 transition duration-150">
+                                Gestão Ágil
+                            </p>
+                            <p class="text-sm text-gray-600">
+                                2,1 mil visualizações &bull; Transmitido há 2 dias
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card cursor-pointer">
+                    <div class="video-thumbnail">
+                        <img src="https://placehold.co/480x270/3498DB/FFFFFF?text=PYTHON" alt="Miniatura do Vídeo 5" onerror="this.onerror=null; this.src='https://placehold.co/480x270/3498DB/FFFFFF?text=VIDEO+5'" loading="lazy">
+                        <span class="video-duration">59:59</span>
+                    </div>
+                    <div class="flex mt-3 space-x-3">
+                        <div class="w-9 h-9 rounded-full bg-gray-700 flex-shrink-0 flex items-center justify-center text-white font-bold text-sm">
+                            D
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h3 class="text-base font-semibold line-clamp-2 leading-snug hover:text-red-600 transition duration-150">
+                                COMO APRENDER PYTHON DO ZERO: O Curso Definitivo para Iniciantes
+                            </h3>
+                            <p class="text-sm text-gray-600 mt-1 hover:text-red-600 transition duration-150">
+                                Dev Aprender
+                            </p>
+                            <p class="text-sm text-gray-600">
+                                711 visualizações &bull; Transmitido há 3 dias
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="video-card cursor-pointer">
+                    <div class="video-thumbnail">
+                        <img src="https://placehold.co/480x270/E67E22/FFFFFF?text=FULL+STACK" alt="Miniatura do Vídeo 6" onerror="this.onerror=null; this.src='https://placehold.co/480x270/E67E22/FFFFFF?text=VIDEO+6'" loading="lazy">
+                        <span class="video-duration">18:22</span>
+                    </div>
+                    <div class="flex mt-3 space-x-3">
+                        <div class="w-9 h-9 rounded-full bg-blue-700 flex-shrink-0 flex items-center justify-center text-white font-bold text-sm">
+                            F
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h3 class="text-base font-semibold line-clamp-2 leading-snug hover:text-red-600 transition duration-150">
+                                Carreira Full Stack: As tecnologias mais quentes de 2024
+                            </h3>
+                            <p class="text-sm text-gray-600 mt-1 hover:text-red-600 transition duration-150">
+                                Frontend Master
+                            </p>
+                            <p class="text-sm text-gray-600">
+                                3,5 mi visualizações &bull; Transmitido há 1 semana
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card cursor-pointer">
+                    <div class="video-thumbnail">
+                        <img src="https://placehold.co/480x270/2ECC71/FFFFFF?text=CLOUD" alt="Miniatura do Vídeo 7" onerror="this.onerror=null; this.src='https://placehold.co/480x270/2ECC71/FFFFFF?text=VIDEO+7'" loading="lazy">
+                        <span class="video-duration">07:50</span>
+                    </div>
+                    <div class="flex mt-3 space-x-3">
+                        <div class="w-9 h-9 rounded-full bg-yellow-600 flex-shrink-0 flex items-center justify-center text-gray-900 font-bold text-sm">
+                            C
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h3 class="text-base font-semibold line-clamp-2 leading-snug hover:text-red-600 transition duration-150">
+                                Fundamentos de Cloud Computing e como se certificar
+                            </h3>
+                            <p class="text-sm text-gray-600 mt-1 hover:text-red-600 transition duration-150">
+                                Cloud Experts
+                            </p>
+                            <p class="text-sm text-gray-600">
+                                450 mil visualizações &bull; Transmitido há 5 dias
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="video-card cursor-pointer">
+                    <div class="video-thumbnail">
+                        <img src="https://placehold.co/480x270/9B59B6/FFFFFF?text=DESIGN" alt="Miniatura do Vídeo 8" onerror="this.onerror=null; this.src='https://placehold.co/480x270/9B59B6/FFFFFF?text=VIDEO+8'" loading="lazy">
+                        <span class="video-duration">04:30</span>
+                    </div>
+                    <div class="flex mt-3 space-x-3">
+                        <div class="w-9 h-9 rounded-full bg-indigo-500 flex-shrink-0 flex items-center justify-center text-white font-bold text-sm">
+                            U
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h3 class="text-base font-semibold line-clamp-2 leading-snug hover:text-red-600 transition duration-150">
+                                UX/UI Design para Iniciantes: Primeiros passos e ferramentas essenciais
+                            </h3>
+                            <p class="text-sm text-gray-600 mt-1 hover:text-red-600 transition duration-150">
+                                Universo Design
+                            </p>
+                            <p class="text-sm text-gray-600">
+                                98 mil visualizações &bull; Transmitido há 1 dia
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
